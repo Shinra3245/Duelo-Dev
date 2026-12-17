@@ -11,6 +11,7 @@ readonly CHECKSUMS_URL="https://cloud-images.ubuntu.com/noble/current/SHA256SUMS
 readonly GUEST_USER="judge"
 readonly SSH_PORT="2222"
 readonly DISK_SIZE_MIB="30720"
+readonly MEMORY_MIB="${JUDGE_VM_MEMORY_MIB:-8192}"
 
 user_home="$(getent passwd "$(id -u)" | cut -d: -f6)"
 vm_name="$DEFAULT_VM_NAME"
@@ -129,7 +130,7 @@ qemu-img convert -p -O vdi "$image_path" "${vm_dir}/disk.vdi"
 VBoxManage modifymedium disk "${vm_dir}/disk.vdi" --resize "$DISK_SIZE_MIB"
 
 VBoxManage modifyvm "$vm_name" \
-  --memory 4096 \
+  --memory "$MEMORY_MIB" \
   --cpus 4 \
   --ioapic on \
   --boot1 disk \
